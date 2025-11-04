@@ -1,0 +1,35 @@
+﻿@page
+@model GestaoChamados.Web.Pages.AbrirChamadoModel
+@{
+    ViewData["Title"] = "Abrir Novo Chamado";
+}
+
+<h2>@ViewData["Title"]</h2>
+<h4>Preencha os detalhes do seu problema (RF 4)</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.IdCategoria" class="control-label">Categoria do Problema</label>
+                <select asp-for="Input.IdCategoria" class="form-control" asp-items="@Model.CategoriasDisponiveis">
+                    <option value="">-- Selecione uma categoria --</option>
+                </select>
+                <span asp-validation-for="Input.IdCategoria" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.Descricao" class="control-label">Descrição Detalhada</label>
+                <textarea asp-for="Input.Descricao" class="form-control" rows="5" placeholder="Descreva o problema em detalhes..."></textarea>
+                <span asp-validation-for="Input.Descricao" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Enviar Chamado</button>
+            </div>
+        </form>
+    </div>
+</div>
